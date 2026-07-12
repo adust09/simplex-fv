@@ -9,12 +9,13 @@ A formal-verification project for the **Simplex** consensus protocol (Chan & Pas
 2023/463). The end goal is a machine-checked Lean 4 formalization of Simplex's
 consistency (safety) and liveness results.
 
-**Current state: Lean scaffold up, first statement proved.** The Lake/Mathlib
-project is bootstrapped (`lakefile.toml`, `lean-toolchain`, `Simplex/*.lean`) and
-**Lemma 3.1 (signature unforgeability)** is formalized — see Issue #1. The
-extracted paper statements (the specification target) and the formalization
-strategy remain the reference material; the remaining 11 statements (Issues #2–14)
-are not yet formalized.
+**Current state: all 12 statements formalized, all probability axioms
+discharged.** The Lake/Mathlib project is bootstrapped (`lakefile.toml`,
+`lean-toolchain`, `Simplex/*.lean`); every numbered statement (Theorem 2.1,
+3.1–3.4; Lemma 3.1–3.7 — Issues #1–12) is proved, and the Phase 2 follow-ups
+(Issues #13–14) replaced the leader-randomness axioms with real proofs in
+`Simplex/Liveness/CoinBounds.lean`. The only remaining axioms are the two
+guarded crypto ones in `Simplex/Axioms.lean`.
 
 ## Layout
 
@@ -59,8 +60,9 @@ Reference project layout to mirror: [`Koukyosyumei/PoL`](https://github.com/Kouk
 
 - **Never use `sorry`.** It taints every downstream proof.
 - **`axiom`** is reserved for genuinely idealized facts: cryptography
-  (`SignatureUnforgeable`, `CollisionResistant`) and — temporarily — the
-  leader-randomness probability bounds. Each declared axiom gets a source comment
+  (`SignatureUnforgeable`, `CollisionResistant`). The leader-randomness
+  probability bounds, temporarily axioms in Phase 1, are now proved in
+  `Simplex/Liveness/CoinBounds.lean`. Each declared axiom gets a source comment
   and the `needs-axiom` label.
 - **Hypothesis threading** is the default for everything deterministic: take the
   crypto/randomness facts as explicit premises so the theorem is fully proved as
@@ -90,9 +92,9 @@ The full dependency graph lives in the README "Formalization strategy" section
 ### Phase 1 vs Phase 2
 
 A statement issue closes at **Phase 1** once its deterministic core is proved and
-any probability fact is in place as an axiom/premise. The measure-theoretic proofs
-of the coin bounds (Theorems 3.3/3.4) are **Phase 2** follow-ups (`phase2` label)
-that never block dependents.
+any probability fact is in place as an axiom/premise. The proofs of the coin
+bounds (Theorems 3.3/3.4) were **Phase 2** follow-ups (`phase2` label) that never
+blocked dependents; they are **done** — see `Simplex/Liveness/CoinBounds.lean`.
 
 ### Lean modules
 
@@ -111,16 +113,17 @@ Foundation:
   structure, `Notarized`/`Finalized`, the honest signing rules, `CollisionResistant`,
   and the structural `Laws` bundle). Protocol mechanics are **modeled abstractly,
   not implemented operationally**.
-- `Simplex/Axioms.lean` — declared crypto axioms (`signature_unforgeable`,
-  `collision_resistant`) and the leader-randomness axioms. **An unguarded axiom
+- `Simplex/Axioms.lean` — the two declared crypto axioms (`signature_unforgeable`,
+  `collision_resistant`); the only axioms in the project. **An unguarded axiom
   over the abstract `Execution` would prove `False`** (its fields are
   unconstrained) — each crypto axiom is guarded by `ValidExecution`.
 
 Result categories (`Simplex/<Category>.lean` barrel + `Simplex/<Category>/`):
 
 - `Simplex/Safety/` — `QuorumIntersection`, `Lemma3_1`–`Lemma3_3`, `Theorem3_1`.
-- `Simplex/Liveness/` — `Basic` (the `TimingView` model), `Lemma3_4`–`Lemma3_6`
-  (with the `confirm_by` bridge in `Lemma3_5`), `Theorem3_2`–`Theorem3_4`.
+- `Simplex/Liveness/` — `Basic` (the `TimingView` model), `CoinBounds` (the
+  proved leader-randomness bounds), `Lemma3_4`–`Lemma3_6` (with the `confirm_by`
+  bridge in `Lemma3_5`), `Theorem3_2`–`Theorem3_4`.
 - `Simplex/Complexity/` — `Lemma3_7`.
 
 Capstone:

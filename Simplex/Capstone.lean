@@ -25,9 +25,10 @@ namespace Simplex
     The safety context (`cv`, `e`, the quorum/honesty parameters, `cv.Laws`) is shared;
     the liveness guarantees quantify over their own honest-leader-round scenarios `R`
     and the complexity guarantee over the multicast model `mc` for the same `e`. No
-    `sorry`; the axioms reached are the crypto ones (`signature_unforgeable`,
-    `collision_resistant`) and the leader-randomness ones
-    (`consecutiveCorruptProb_bound`, `expectedLeaderOffset_le`). -/
+    `sorry`; the only axioms reached are the crypto ones (`signature_unforgeable`,
+    `collision_resistant`) — the leader-randomness bounds
+    (`consecutiveCorruptProb_bound`, `expectedLeaderOffset_le`) are proved in
+    `Simplex.Liveness.CoinBounds`. -/
 theorem theorem_2_1 {n f : Nat} (cv : ChainView n) (e : Execution n)
     (hvalid : ValidExecution e) (hf : 3 * f < n)
     (honest : Finset (Process n)) (hHonest : ∀ p, p ∈ honest ↔ e.Honest p)

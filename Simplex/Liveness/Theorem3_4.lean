@@ -1,5 +1,5 @@
 import Simplex.Liveness.Lemma3_5
-import Simplex.Axioms
+import Simplex.Liveness.CoinBounds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -29,8 +29,8 @@ theorem theorem_3_4_time (R : HonestLeaderRound n) (C : Process n → ℝ → Pr
 
 /-- **Theorem 3.4 (Expected View-Based Liveness), expectation.** Taking expectations
     over the leader offset `X` in `theorem_3_4_time` and using `E[X] ≤ 1/2`
-    (`expectedLeaderOffset_le`, the leader-offset axiom), the expected
-    confirmation time after `t` is at most `3.5δ + 1.5∆`:
+    (`expectedLeaderOffset_le`, proved in `Simplex.Liveness.CoinBounds`), the
+    expected confirmation time after `t` is at most `3.5δ + 1.5∆`:
     `E[3δ + X·(3∆+δ)] = 3δ + E[X]·(3∆+δ) ≤ 3δ + ½·(3∆+δ) = 3.5δ + 1.5∆`. -/
 theorem theorem_3_4_expected (δ Δ : ℝ) (hδ : 0 ≤ δ) (hΔ : 0 ≤ Δ) :
     3 * δ + expectedLeaderOffset * (3 * Δ + δ) ≤ 3.5 * δ + 1.5 * Δ := by

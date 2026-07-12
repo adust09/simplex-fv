@@ -1,5 +1,5 @@
 import Simplex.Liveness.Lemma3_5
-import Simplex.Axioms
+import Simplex.Liveness.CoinBounds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -19,8 +19,8 @@ variable {n : Nat}
     Lemma 3.5 contributes the trailing `3δ` (`confirm_by`); the headline worst-case
     time `4δ + ω(log λ)·(3∆+δ)` is this bound with `k = ω(log λ)`, the choice of `k`
     for which the probability of `k` consecutive corrupt leaders is negligible
-    (`consecutiveCorruptProb_bound`, the leader-rotation axiom). Deterministic
-    core; no `sorry`. -/
+    (`consecutiveCorruptProb_bound`, proved in `Simplex.Liveness.CoinBounds`).
+    Deterministic core; no `sorry`. -/
 theorem theorem_3_3_time (R : HonestLeaderRound n) (C : Process n → ℝ → Prop)
     (mono : ∀ q s s', s ≤ s' → C q s → C q s')
     (bridge : ∀ q, R.e.Honest q →
@@ -34,12 +34,14 @@ theorem theorem_3_3_time (R : HonestLeaderRound n) (C : Process n → ℝ → Pr
            = t + 4 * R.tv.δ + (k : ℝ) * (3 * R.tv.Δ + R.tv.δ) := by ring
   rwa [heq] at h
 
-/-- **The probability part of Theorem 3.3.** The probability that all of the next `k`
-    leaders are corrupt is bounded by `(m − k + 1)/2^k` (negligible for
-    `k = ω(log λ)`), so the honest-leader hypothesis of `theorem_3_3_time` holds with
-    overwhelming probability. This is the `consecutiveCorruptProb_bound` axiom. -/
-theorem theorem_3_3_negligible (m k : Nat) :
+/-- **The probability part of Theorem 3.3.** The probability that some window of `k`
+    consecutive leaders among the `m` iterations is entirely corrupt is bounded by
+    `(m − k + 1)/2^k` (negligible for `k = ω(log λ)`), so the honest-leader
+    hypothesis of `theorem_3_3_time` holds with overwhelming probability. Proved
+    (union bound over independent leader coins) in `Simplex.Liveness.CoinBounds`;
+    no axiom, no `sorry`. -/
+theorem theorem_3_3_negligible (m k : Nat) (hk : k ≤ m) :
     consecutiveCorruptProb m k ≤ ((m : ℝ) - (k : ℝ) + 1) / 2 ^ k :=
-  consecutiveCorruptProb_bound m k
+  consecutiveCorruptProb_bound m k hk
 
 end Simplex
