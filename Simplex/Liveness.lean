@@ -1,4 +1,5 @@
 import Simplex.Liveness.Basic
+import Simplex.Liveness.CoinBounds
 import Simplex.Liveness.Lemma3_4
 import Simplex.Liveness.Lemma3_5
 import Simplex.Liveness.Lemma3_6
@@ -13,6 +14,8 @@ Timing inequalities over `GST`, `δ`, `Δ` (with `δ < Δ`) plus elementary
 leader-rotation bounds.
 
 * `Simplex.Liveness.Basic` — the abstract partial-synchrony timing model.
+* `Simplex.Liveness.CoinBounds` — the leader-randomness probability bounds
+  (Phase 2 of Theorems 3.3/3.4), proved over explicit independent leader coins.
 * `Simplex.Liveness.Lemma3_4` — synchronized iterations.
 * `Simplex.Liveness.Lemma3_5` — the honest-leader round and the `confirm_by` bridge.
 * `Simplex.Liveness.Lemma3_6` — the effect of faulty leaders (and its `k`-fold iteration).

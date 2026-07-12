@@ -91,8 +91,15 @@ Goldfish.
 exposed property is "honest with independent probability `≥ (n−f)/n`". Thread the
 two probability facts above as hypotheses (or small local `axiom`s) into
 Theorems 3.3 and 3.4; the deterministic "honest leader ⇒ progress" core
-(Lemmas 3.4–3.6) is fully proved. The measure-theoretic proof of the coin bounds
-is a separate follow-up that never blocks dependents.
+(Lemmas 3.4–3.6) is fully proved. The proof of the coin bounds is a separate
+follow-up that never blocks dependents.
+
+**Status: discharged.** Both coin bounds are now proved in
+`Simplex/Liveness/CoinBounds.lean` — the leader coins carry an explicit product
+weight on the finite space `Fin m → Bool` (tail bound by a union bound over the
+`m − k + 1` windows), and `E[X] = 1/2` is the standard geometric series
+`∑ j·x^j = x/(1−x)²` at the worst case `x = 1/3`. No probability axiom remains;
+the only project axioms are the two crypto ones of Barrier 1.
 
 #### 3. Quorum intersection (the safety core)
 
@@ -158,7 +165,8 @@ depends on the timing model and leader randomness; complexity is a single lemma.
   conjunction of their conclusions).
 
 In the graph below, an edge `A --> B` reads "**A's proof depends on B**". The
-`[crypto]` and `[rand]` nodes are the axioms / premises of Barriers 1 and 2. The
+`[crypto]` nodes are the axioms of Barrier 1; the `[rand]` nodes of Barrier 2
+are fully proved in `Simplex/Liveness/CoinBounds.lean` (no axiom). The
 graph is a **DAG** — there is no cyclic dependency (contrast Goldfish's healing
 induction) — so statements can be closed in topological order.
 
