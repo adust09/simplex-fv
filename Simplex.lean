@@ -4,6 +4,7 @@ import Simplex.Axioms
 import Simplex.Safety
 import Simplex.Liveness
 import Simplex.Complexity
+import Simplex.Aggregate
 import Simplex.Capstone
 
 /-!
@@ -20,5 +21,7 @@ Machine-checked formalization of the *Simplex* consensus protocol
 * `Simplex.Safety` — consistency: Lemma 3.1–3.3 and Theorem 3.1.
 * `Simplex.Liveness` — confirmation time: Lemma 3.4–3.6 and Theorem 3.2–3.4.
 * `Simplex.Complexity` — communication complexity: Lemma 3.7.
+* `Simplex.Aggregate` — threshold-signature aggregate certificates: safety
+  transfer (Theorem 3.1 reused verbatim) and the `O(n)` communication bound.
 * `Simplex.Capstone` — Theorem 2.1, the conjunction of the three guarantees.
 -/
